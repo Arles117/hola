@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Inicio — Shift Left{% endblock %}
+{% block content %}
+  <h1>Equipos</h1>
+  {% if equipos %}
+  <table class="tabla">
+    <thead><tr><th>Nombre</th><th>Puntos</th></tr></thead>
+    <tbody>
+      {% for e in equipos %}
+      <tr><td>{{ e.nombre }}</td><td>{{ e.puntos }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p>No hay equipos aún. <a href="{{ url_for('main.add_team') }}">Agregar uno</a>.</p>
+  {% endif %}
+{% endblock %}

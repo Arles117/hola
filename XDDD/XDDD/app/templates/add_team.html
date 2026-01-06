@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Agregar equipo{% endblock %}
+{% block content %}
+  <h1>Agregar equipo</h1>
+  <form method="post" class="form">
+    <label>Nombre del equipo</label>
+    <input name="nombre" required maxlength="100" placeholder="Ej: Ecuador">
+    <div class="actions">
+      <button type="submit" class="btn">Agregar</button>
+      <a class="btn secondary" href="{{ url_for('main.index') }}">Volver</a>
+    </div>
+  </form>
+{% endblock %}

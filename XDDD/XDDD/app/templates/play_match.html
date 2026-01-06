@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Jugar partido{% endblock %}
+{% block content %}
+  <h1>Jugar partido</h1>
+  {% if equipos|length < 2 %}
+    <p>Necesitas al menos 2 equipos. <a href="{{ url_for('main.add_team') }}">Agregar equipos</a>.</p>
+  {% else %}
+  <form method="post" class="form">
+    <label>Equipo 1</label>
+    <select name="equipo1" required>
+      {% for e in equipos %}<option value="{{ e.id }}">{{ e.nombre }}</option>{% endfor %}
+    </select>
+
+    <label>Equipo 2</label>
+    <select name="equipo2" required>
+      {% for e in equipos %}<option value="{{ e.id }}">{{ e.nombre }}</option>{% endfor %}
+    </select>
+
+    <label>Modo</label>
+    <select name="modo">
+      <option value="aleatorio">Aleatorio</option>
+      <option value="manual">Manual</option>
+    </select>
+
+    <div id="manualOptions" style="display:none;">
+      <label>Resultado manual</label>
+      <select name="resultado">
+        <option value="gana1">Equipo 1 gana</option>
+        <option value="gana2">Equipo 2 gana</option>
+        <option value="empate">Empate</option>
+      </select>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn">Jugar</button>
+      <a class="btn secondary" href="{{ url_for('main.index') }}">Cancelar</a>
+    </div>
+  </form>
+  {% endif %}
+{% endblock %}

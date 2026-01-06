@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Clasificación{% endblock %}
+{% block content %}
+  <h1>Clasificación</h1>
+  <table class="tabla">
+    <thead><tr><th>#</th><th>Equipo</th><th>Puntos</th></tr></thead>
+    <tbody>
+      {% for e in equipos %}
+      <tr><td>{{ loop.index }}</td><td>{{ e.nombre }}</td><td>{{ e.puntos }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
